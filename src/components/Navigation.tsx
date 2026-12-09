@@ -72,7 +72,7 @@ export function Navigation() {
 
     const rafId = window.requestAnimationFrame(() => {
       const centerX = Math.round(window.innerWidth / 2);
-      setTopOverDark(isPointOverDarkSection(centerX, 36));
+      setTopOverDark(isPointOverDarkSection(centerX, 52));
       setTabletMenuOverDark(
         isPointOverDarkSection(centerX, Math.min(200, Math.round(window.innerHeight * 0.28)))
       );
@@ -95,7 +95,7 @@ export function Navigation() {
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
       const centerX = Math.round(window.innerWidth / 2);
-      const nextTopDark = isPointOverDarkSection(centerX, 36);
+      const nextTopDark = isPointOverDarkSection(centerX, 52);
       const nextTabletMenuDark = isPointOverDarkSection(
         centerX,
         Math.min(200, Math.round(window.innerHeight * 0.28))
@@ -289,8 +289,8 @@ export function Navigation() {
       {/* MOBILE TOP BRAND PILL (< 768px) */}
       <div
         data-nav-chrome="true"
-        className={`md:hidden fixed top-3 left-3 z-30 pointer-events-none transition-[translate,opacity] duration-250 ease-out ${
-          hidden ? '-translate-y-[160%] opacity-0' : 'translate-y-0 opacity-100'
+        className={`md:hidden fixed top-5 left-3 z-30 pointer-events-none transition-[translate,opacity] duration-250 ease-out ${
+          hidden ? '-translate-y-[180%] opacity-0' : 'translate-y-0 opacity-100'
         }`}
       >
         <Link
@@ -308,8 +308,8 @@ export function Navigation() {
       {/* DESKTOP TOP FLOATING GLASS BAR (>= 1200px) */}
       <header
         aria-hidden={hidden}
-        className={`nav-desktop-header fixed top-4 left-0 right-0 z-40 justify-center px-4 pointer-events-none transition-[translate,opacity] duration-250 ease-out ${
-          hidden ? '-translate-y-[150%] opacity-0' : 'translate-y-0 opacity-100'
+        className={`nav-desktop-header fixed top-7 left-0 right-0 z-40 justify-center px-4 pointer-events-none transition-[translate,opacity] duration-250 ease-out ${
+          hidden ? '-translate-y-[180%] opacity-0' : 'translate-y-0 opacity-100'
         }`}
       >
         <div
@@ -443,8 +443,8 @@ export function Navigation() {
       {/* TABLET TOP FLOATING GLASS BAR + TRANSPARENT MENU (768px to 1199px) */}
       <header
         aria-hidden={hidden}
-        className={`nav-tablet-header fixed top-4 left-4 right-4 z-40 justify-center pointer-events-none transition-[translate,opacity] duration-250 ease-out ${
-          hidden ? '-translate-y-[150%] opacity-0' : 'translate-y-0 opacity-100'
+        className={`nav-tablet-header fixed top-7 left-4 right-4 z-40 justify-center pointer-events-none transition-[translate,opacity] duration-250 ease-out ${
+          hidden ? '-translate-y-[180%] opacity-0' : 'translate-y-0 opacity-100'
         }`}
       >
         <div

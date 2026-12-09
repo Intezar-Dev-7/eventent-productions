@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Phone } from 'lucide-react';
 import { OpeningCurtain } from '../components/OpeningCurtain';
 import { RevealBlock } from '../components/MotionPrimitives';
@@ -14,15 +14,10 @@ import { HomeMiniPlanner } from '../components/home/HomeMiniPlanner';
 import { HowWeWorkScroll } from '../components/home/HowWeWorkScroll';
 import { OppositeGalleryRows } from '../components/home/OppositeGalleryRows';
 import { BLOG_POSTS, formatReadableDate } from '../data/blog';
-import { getImageProps, type ImageKey } from '../data/images';
+import { getImageProps } from '../data/images';
 import { SITE_CONFIG, SITE_URL, buildWhatsAppEnquiryUrl } from '../data/site';
 
-const HERO_SLIDES: { key: ImageKey; label: string }[] = [
-  { key: 'heroDarkWedding', label: 'Evening wedding reception and sparkler exit' },
-  { key: 'heroDarkBirthday', label: 'Nighttime birthday party celebration' },
-  { key: 'heroDarkConcert', label: 'Live concert stage lighting and festival crowd' },
-  { key: 'heroDarkCorporate', label: 'Dark auditorium corporate conference stage' },
-];
+const HERO_VIDEO_URL = 'https://assets.mixkit.co/videos/40627/40627-720.mp4';
 
 const HERO_HEADLINE_WORDS: { text: string; italic?: boolean }[] = [
   { text: 'Celebrations,' },
@@ -42,11 +37,8 @@ const MARQUEE_WORDS = [
   'Proposals',
 ];
 
-const SLIDE_DURATION_MS = 6000;
-
 export function HomePage() {
   const prefersReduced = useReducedMotion();
-  const [slideIndex, setSlideIndex] = useState(0);
   const [maskExpanded, setMaskExpanded] = useState(true);
   const [hasMounted, setHasMounted] = useState(false);
 
@@ -54,19 +46,11 @@ export function HomePage() {
     setHasMounted(true);
   }, []);
 
-  // Auto-advance hero slideshow every 6 seconds
-  useEffect(() => {
-    if (prefersReduced) return;
-    const timer = window.setInterval(() => {
-      setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, SLIDE_DURATION_MS);
-    return () => window.clearInterval(timer);
-  }, [prefersReduced]);
-
   const latestPosts = BLOG_POSTS.slice(0, 3);
   const leadPost = latestPosts[0];
   const secondaryPosts = latestPosts.slice(1);
   const whatsappHref = buildWhatsAppEnquiryUrl();
+  const heroPoster = getImageProps('heroDarkWedding', true);
   const closingImage = getImageProps('weddingBeachArch', true);
 
   const localBusinessSchema = {
@@ -98,7 +82,7 @@ export function HomePage() {
 
       {/* 1. CINEMATIC FULL-SCREEN HERO */}
       <section className="relative min-h-dvh flex flex-col justify-end overflow-hidden bg-[#0F2E27] text-[#FAF8F4]">
-        {/* Tent-shaped expanding clip-path mask revealing slideshow */}
+        {/* Tent-shaped expanding clip-path mask revealing full-screen event video */}
         <motion.div
           initial={false}
           animate={{
@@ -110,41 +94,35 @@ export function HomePage() {
           transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
-          <AnimatePresence initial={false} mode="sync">
-            {HERO_SLIDES.map((slide, idx) => {
-              if (idx !== slideIndex) return null;
-              const img = getImageProps(slide.key, true);
-              return (
-                <motion.div
-                  key={slide.key}
-                  initial={prefersReduced ? { opacity: 1 } : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 1.1, ease: 'easeInOut' }}
-                  className="absolute inset-0"
-                >
-                  <motion.img
-                    src={img.src}
-                    srcSet={img.srcSet}
-                    sizes="100vw"
-                    alt={img.alt}
-                    loading="eager"
-                    decoding="sync"
-                    referrerPolicy="no-referrer"
-                    initial={prefersReduced ? { scale: 1 } : { scale: 1 }}
-                    animate={prefersReduced ? { scale: 1 } : { scale: 1.06 }}
-                    transition={{ duration: 6.2, ease: 'linear' }}
-                    className="h-full w-full object-cover"
-                  />
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
+          {prefersReduced ? (
+            <img
+              src={heroPoster.src}
+              srcSet={heroPoster.srcSet}
+              sizes="100vw"
+              alt={heroPoster.alt}
+              loading="eager"
+              decoding="sync"
+              referrerPolicy="no-referrer"
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <video
+              src={HERO_VIDEO_URL}
+              poster={heroPoster.src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              aria-label="Bride and groom holding hands at an outdoor palm garden wedding ceremony in Goa"
+              className="h-full w-full object-cover brightness-[0.64] contrast-[1.06]"
+            />
+          )}
 
-          {/* Dark readable gradient scrim */}
+          {/* Reduced-exposure dark forest scrim */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#091A16]/88 via-[#091A16]/35 to-[#091A16]/45"
+            className="absolute inset-0 bg-gradient-to-t from-[#091A16]/90 via-[#091A16]/55 to-[#091A16]/55"
           />
         </motion.div>
 

@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-canvas: #FAF8F4;
+  --color-ink: #1E1E1C;
+  --color-muted: #5C5952;
+  --color-forest: #0F2E27;
+  --color-forest-hover: #0A211C;
+  --color-brass: #B8935A;
+  --color-hairline: #E5E0D8;
+  --color-surface: #F3EFE8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF8F4;
+    color: #1E1E1C;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.65;
+    background-color: #FAF8F4;
+    color: #1E1E1C;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #B8935A;
+    outline-offset: 2px;
+  }
+}
+
+/* Floating glass navigation surface (75% transparent frosted glass) */
+.glass-nav {
+  background-color: rgba(250, 248, 244, 0.25);
+  border: 1px solid rgba(184, 147, 90, 0.35);
+  box-shadow: 0 10px 32px rgba(15, 46, 39, 0.12);
+}
+
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .glass-nav {
+    background-color: rgba(250, 248, 244, 0.25);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transform: translateZ(0);
+  }
+}
+
+.glass-dropdown {
+  background-color: rgba(250, 248, 244, 0.96);
+  border: 1px solid rgba(184, 147, 90, 0.35);
+  box-shadow: 0 14px 38px rgba(15, 46, 39, 0.16);
+}
+
+@supports ((backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px))) {
+  .glass-dropdown {
+    background-color: rgba(250, 248, 244, 0.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+
+/* Dark glass surface for hero quick planner */
+.glass-dark {
+  background-color: rgba(15, 46, 39, 0.92);
+  border: 1px solid rgba(184, 147, 90, 0.35);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+}
+
+@supports ((backdrop-filter: blur(16px)) or (-webkit-backdrop-filter: blur(16px))) {
+  .glass-dark {
+    background-color: rgba(15, 46, 39, 0.72);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+
+/* Mutually exclusive top header visibility (768–1199px tablet vs >=1200px desktop) */
+.nav-desktop-header,
+.nav-tablet-header {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .nav-desktop-header {
+    display: flex;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .nav-tablet-header {
+    display: flex;
+  }
+}
+
+/* Animated hover underline for links */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Outlined editorial marquee text */
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(15, 46, 39, 0.35);
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom range slider */
+input[type="range"].eventent-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: #D8D1C5;
+  border-radius: 999px;
+  outline: none;
+}
+
+input[type="range"].eventent-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #0F2E27;
+  border: 2px solid #B8935A;
+  box-shadow: 0 2px 8px rgba(15, 46, 39, 0.28);
+  cursor: pointer;
+}
+
+input[type="range"].eventent-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #0F2E27;
+  border: 2px solid #B8935A;
+  box-shadow: 0 2px 8px rgba(15, 46, 39, 0.28);
+  cursor: pointer;
+}
+
+/* Article prose styling */
+.article-prose h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  line-height: 1.22;
+  color: #1E1E1C;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  scroll-margin-top: 6.5rem;
+}
+
+.article-prose p {
+  margin-bottom: 1.35rem;
+  color: #2E2D2A;
+  line-height: 1.78;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin-bottom: 1.35rem;
+  padding-left: 1.35rem;
+  color: #2E2D2A;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li {
+  margin-bottom: 0.55rem;
+  line-height: 1.7;
+}
+
+.article-prose a {
+  color: #0F2E27;
+  text-decoration: underline;
+  text-decoration-color: #B8935A;
+  text-underline-offset: 3px;
+}
+
+.article-prose a:hover {
+  color: #B8935A;
+}
+
+/* GPU-composited scroll reveal transitions */
+.reveal-block {
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Compositor-only floating and glowing WhatsApp button animation */
+@keyframes whatsapp-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes whatsapp-halo {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  65% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-float {
+  animation: whatsapp-float 3.4s ease-in-out infinite;
+  box-shadow: 0 10px 26px rgba(15, 46, 39, 0.32), 0 0 18px rgba(37, 211, 102, 0.45);
+}
+
+.animate-whatsapp-halo {
+  animation: whatsapp-halo 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-marquee,
+  .animate-whatsapp-float,
+  .animate-whatsapp-halo {
+    animation: none !important;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+}

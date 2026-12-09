@@ -1,0 +1,6 @@
+{
+  "name": "Eventent Productions",
+  "description": "Event planning and management in Goa. For that Perfect and Memorable Celebration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
